@@ -1,0 +1,19 @@
+---
+import Layout from '../layouts/Layout.astro';
+import LoginForm from '../components/LoginForm';
+import { isPinConfigured } from '../lib/auth';
+
+export const prerender = false;
+
+const rawNext = Astro.url.searchParams.get('next') || '/';
+const nextUrl =
+  rawNext.startsWith('/') && !rawNext.startsWith('//') ? rawNext : '/';
+---
+
+<Layout title="Ingresar — IdeasApp">
+  <LoginForm
+    client:load
+    pinConfigurado={isPinConfigured()}
+    nextUrl={nextUrl}
+  />
+</Layout>

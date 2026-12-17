@@ -1,0 +1,25 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ListaNotas from '../components/ListaNotas';
+import { db, initDb } from '../lib/db';
+
+export const prerender = false;
+
+await initDb();
+const resultado = await db.execute(
+  'SELECT * FROM notas WHERE logico = 1 ORDER BY id DESC'
+);
+
+// Convertimos las filas a objetos simples de JS para pasarlos al componente React
+const notasIniciales = resultado.rows.map((row) => ({
+  id: Number(row.id),
+  titulo: row.titulo ?? '',
+  contenido: row.contenido ?? '',
+  fecha_inicio: row.fecha_inicio ?? '',
+  fecha_actualizacion: row.fecha_actualizacion ?? '',
+}));
+---
+
+<Layout>
+  <ListaNotas client:load notasIniciales={notasIniciales} />
+</Layout>

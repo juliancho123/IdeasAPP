@@ -1,0 +1,36 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import EditarNota from '../../components/EditarNota';
+import { db, initDb } from '../../lib/db';
+
+export const prerender = false;
+
+const { id } = Astro.params;
+
+if (!id) {
+  return Astro.redirect('/');
+}
+
+await initDb();
+const resultado = await db.execute({
+  sql: 'SELECT * FROM notas WHERE id = ? AND logico = 1',
+  args: [id],
+});
+
+if (resultado.rows.length === 0) {
+  return Astro.redirect('/');
+}
+
+const row = resultado.rows[0];
+const notaInicial = {
+  id: Number(row.id),
+  titulo: row.titulo ?? '',
+  contenido: row.contenido ?? '',
+  fecha_inicio: row.fecha_inicio ?? '',
+  fecha_actualizacion: row.fecha_actualizacion ?? '',
+};
+---
+
+<Layout>
+  <EditarNota client:load notaInicial={notaInicial} />
+</Layout>
