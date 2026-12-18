@@ -1,4 +1,4 @@
-import { db, initDb } from '../../../lib/db';
+import { db } from '../../../lib/db';
 
 // Le avisa a Astro que esta ruta corre en el servidor en cada petición (no se genera estática)
 export const prerender = false;
@@ -6,7 +6,6 @@ export const prerender = false;
 // GET /api/notas -> devuelve todas las notas activas (más nuevas primero)
 export async function GET() {
   try {
-    await initDb();
     const resultado = await db.execute(
       'SELECT * FROM notas WHERE logico = 1 ORDER BY id DESC'
     );
@@ -27,7 +26,6 @@ export async function GET() {
 // POST /api/notas -> crea una nota nueva
 export async function POST({ request }) {
   try {
-    await initDb();
     const body = await request.json();
     const contenido = body.contenido?.trim();
 

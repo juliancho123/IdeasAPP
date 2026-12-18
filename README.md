@@ -44,7 +44,13 @@ Aplicación web personal *mobile-first* para capturar ideas de forma rápida por
    npm run build
    ```
 
-La tabla `notas` se crea automáticamente la primera vez que se accede a la aplicación.
+Para crear la tabla `notas` por primera vez (en SQLite local o en Turso), ejecutá:
+
+```bash
+npm run db:init
+```
+
+También podés aplicar manualmente el archivo `schema.sql` en Turso.
 
 ## Despliegue en la nube (Vercel + Turso)
 

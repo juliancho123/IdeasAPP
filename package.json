@@ -9,7 +9,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "db:init": "node --env-file=.env scripts/init-db.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.10",

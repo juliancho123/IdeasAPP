@@ -1,7 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import EditarNota from '../../components/EditarNota';
-import { db, initDb } from '../../lib/db';
+import { db } from '../../lib/db';
 
 export const prerender = false;
 
@@ -11,7 +11,6 @@ if (!id) {
   return Astro.redirect('/');
 }
 
-await initDb();
 const resultado = await db.execute({
   sql: 'SELECT * FROM notas WHERE id = ? AND logico = 1',
   args: [id],

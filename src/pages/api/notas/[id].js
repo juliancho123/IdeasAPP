@@ -1,11 +1,10 @@
-import { db, initDb } from '../../../lib/db';
+import { db } from '../../../lib/db';
 
 export const prerender = false;
 
 // PATCH /api/notas/:id -> editar título y/o contenido
 export async function PATCH({ params, request }) {
   try {
-    await initDb();
     const { id } = params;
     const body = await request.json();
     const contenido = body.contenido?.trim();
@@ -52,7 +51,6 @@ export async function PATCH({ params, request }) {
 // DELETE /api/notas/:id -> borrado lógico (logico = 0)
 export async function DELETE({ params }) {
   try {
-    await initDb();
     const { id } = params;
 
     const resultado = await db.execute({
