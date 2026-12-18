@@ -260,23 +260,42 @@
   background-color: rgba(166, 58, 43, 0.1);
 }
 
+.btn-icon {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.btn-mic--active {
+  background-color: #A63A2B;
+  border-color: #A63A2B;
+  color: #FFFFFF;
+  animation: pulse-mic 1.4s infinite;
+}
+
+.btn-mic--active:hover:not(:disabled) {
+  background-color: #8E3023;
+  border-color: #8E3023;
+}
+
 /* ================= PANTALLA 2: EDITOR CUADERNO ================= */
 .editor-toolbar {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.5rem;
   margin-bottom: 1rem;
-  padding: 0.75rem;
+  padding: 0.55rem 0.65rem;
   border-radius: 12px;
   background-color: var(--arena);
   border: 1px solid var(--arena-borde);
 }
 
 .title-input {
-  flex: 1 1 200px;
+  flex: 1 1 0;
   min-width: 0;
-  padding: 0.5rem 0.75rem;
+  height: 38px;
+  padding: 0 0.75rem;
   border-radius: 8px;
   border: 1px solid var(--arena-borde);
   background-color: var(--papel);
@@ -284,16 +303,24 @@
   font-size: 0.95rem;
   font-weight: 600;
   outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.title-input::placeholder {
+  font-weight: 400;
+  color: #9A9086;
 }
 
 .title-input:focus {
   border-color: var(--terracota);
+  box-shadow: 0 0 0 3px rgba(200, 109, 81, 0.12);
 }
 
 .editor-actions {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.4rem;
+  flex-shrink: 0;
 }
 
 /* Hoja estilo cuaderno con renglones */
@@ -333,40 +360,65 @@
 
 .notebook-header {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
+  justify-content: flex-end;
+  align-items: flex-end;
   gap: 0.75rem;
-  padding: 0.85rem 1.25rem 0.25rem 3.5rem;
-  font-size: 0.82rem;
+  height: 32px;
+  padding: 0 1.25rem 0.2rem 3.5rem;
+  font-size: 0.8rem;
   font-style: italic;
   color: var(--carbon-suave);
 }
 
-.mic-inline-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.35rem 0.8rem;
-  border-radius: 999px;
-  border: 1px solid var(--arena-borde);
-  background-color: var(--crema);
-  color: var(--carbon);
-  font-size: 0.8rem;
+.save-status {
+  margin-right: auto;
   font-style: normal;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  font-size: 0.76rem;
+  color: #8A7F75;
 }
 
-.mic-inline-btn:hover:not(:disabled) {
-  background-color: var(--arena);
+/* Modal de confirmación */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background-color: rgba(44, 40, 37, 0.45);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
 }
 
-.mic-inline-btn--active {
-  background-color: #A63A2B;
-  border-color: #A63A2B;
-  color: #FFFFFF;
-  animation: pulse-mic 1.4s infinite;
+.modal-card {
+  width: 100%;
+  max-width: 390px;
+  padding: 1.4rem 1.35rem 1.25rem;
+  border-radius: 14px;
+  background-color: var(--papel);
+  border: 1px solid var(--arena-borde);
+  box-shadow: 0 16px 40px rgba(44, 40, 37, 0.2);
+}
+
+.modal-title {
+  margin: 0 0 0.45rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--carbon);
+}
+
+.modal-text {
+  margin: 0 0 1.2rem;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: var(--carbon-suave);
+}
+
+.modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
 }
 
 @keyframes pulse-mic {
