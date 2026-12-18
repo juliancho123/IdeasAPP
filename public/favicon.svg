@@ -1,15 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#F4EFE6" />
-  <rect x="96" y="76" width="320" height="360" rx="28" fill="#FAF6EE" stroke="#D8CEBC" stroke-width="10" />
-  <line x1="158" y1="86" x2="158" y2="426" stroke="#C86D51" stroke-width="8" stroke-opacity="0.7" />
-  <circle cx="127" cy="142" r="10" fill="#D8CEBC" />
-  <circle cx="127" cy="206" r="10" fill="#D8CEBC" />
-  <circle cx="127" cy="270" r="10" fill="#D8CEBC" />
-  <circle cx="127" cy="334" r="10" fill="#D8CEBC" />
-  <circle cx="127" cy="398" r="10" fill="#D8CEBC" />
-  <line x1="184" y1="168" x2="380" y2="168" stroke="#D8CEBC" stroke-width="8" stroke-linecap="round" />
-  <line x1="184" y1="224" x2="380" y2="224" stroke="#D8CEBC" stroke-width="8" stroke-linecap="round" />
-  <line x1="184" y1="280" x2="352" y2="280" stroke="#D8CEBC" stroke-width="8" stroke-linecap="round" />
-  <line x1="184" y1="336" x2="320" y2="336" stroke="#D8CEBC" stroke-width="8" stroke-linecap="round" />
-  <circle cx="356" cy="124" r="18" fill="#C86D51" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <clipPath id="pad-clip">
+      <path d="M 76 32 H 388 L 480 124 V 436 A 44 44 0 0 1 436 480 H 76 A 44 44 0 0 1 32 436 V 76 A 44 44 0 0 1 76 32 Z" />
+    </clipPath>
+    <filter id="pad-shadow" x="-10%" y="-10%" width="120%" height="124%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#2C2825" flood-opacity="0.22" />
+    </filter>
+  </defs>
+
+  <g filter="url(#pad-shadow)">
+    <g clip-path="url(#pad-clip)">
+      <!-- Cuerpo de la hoja crema -->
+      <rect x="32" y="32" width="448" height="448" fill="#FAF6EE" />
+      <!-- Lomo izquierdo terracota -->
+      <rect x="32" y="32" width="60" height="448" fill="#C86D51" />
+      <!-- Señalador superior terracota -->
+      <path d="M 148 32 H 200 V 132 L 174 112 L 148 132 Z" fill="#C86D51" />
+      <!-- Esquina superior derecha doblada -->
+      <path d="M 388 32 V 96 A 28 28 0 0 0 416 124 H 480 Z" fill="#C86D51" />
+      <!-- 4 renglones oscuros -->
+      <rect x="148" y="200" width="264" height="18" rx="9" fill="#2C2825" />
+      <rect x="148" y="258" width="264" height="18" rx="9" fill="#2C2825" />
+      <rect x="148" y="316" width="264" height="18" rx="9" fill="#2C2825" />
+      <rect x="148" y="374" width="172" height="18" rx="9" fill="#2C2825" />
+    </g>
+    <!-- Borde sutil para que se distinga también sobre fondos claros -->
+    <path
+      d="M 76 32 H 388 L 480 124 V 436 A 44 44 0 0 1 436 480 H 76 A 44 44 0 0 1 32 436 V 76 A 44 44 0 0 1 76 32 Z"
+      fill="none"
+      stroke="#2C2825"
+      stroke-opacity="0.16"
+      stroke-width="6"
+    />
+  </g>
 </svg>
